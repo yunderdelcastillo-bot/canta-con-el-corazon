@@ -2074,7 +2074,7 @@ app.post("/api/lyrics/generate",async(req,res)=>{
   const now=Date.now(),windowMs=60*60*1000;
   const record=lyricRateLimits.get(bucket)||{start:now,count:0};
   if(now-record.start>windowMs){record.start=now;record.count=0;}
-  const limit=adminRequest?30:8;
+  const limit=adminRequest?60:30;
   if(record.count>=limit)return res.status(429).json({error:"Alcanzaste el límite temporal de generación. Inténtalo más tarde."});
   const fields=["buyer","recipient","occasion","story","style","voice","customGenre","phrase","duration","tone","instruction"];
   const data={};for(const key of fields)data[key]=String(body[key]||"").trim().slice(0,key==="story"?3500:500);
